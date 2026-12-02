@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html<%- settings && settings.theme === 'modern' ? ' class="modern-ui"' : '' %>>
 <head>
   <title>Nightscout Reporting</title>
   
@@ -28,15 +28,22 @@
   <link rel="preload" href="/css/report.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="/css/dropdown.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="/css/ui-lightness/jquery-ui.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="stylesheet" href="/css/modern.css">
+  <link rel="stylesheet" href="/css/modern-editors.css">
+  <link rel="stylesheet" href="/css/modern-reports.css">
   <%- include('preloadCSS')%>
   
 </head>
-  <body>
+  <body class="editor-page report-page">
     <%- include('partials/toolbar') %>
 
-  <ul id="tabnav">
+<% var modernTheme = !!(settings && settings.theme === 'modern'); %>
+  <ul id="tabnav"<%- modernTheme ? ' aria-label="Report type"' : '' %>>
   </ul>
-  <main>
+  <main class="editor-content">
+<% if (modernTheme) { %>
+<%- include('partials/report-filters-modern') %>
+<% } else { %>
     <table>
       <tr>
         <td><input type="checkbox" id="rp_enabledate" checked></td>
@@ -119,6 +126,7 @@
     <button id="rp_show" class="translate">Show</button>
     <div id="info"></div>
     <hr>
+<% } %>
     <div id="pluginchartplaceholders"></div>
   </main>
 
