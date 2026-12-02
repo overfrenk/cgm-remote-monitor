@@ -2,7 +2,15 @@
     <h1 class="customTitle">Nightscout</h1>
 
     <%if (type !== 'index') { %>
-        <a href="/" class="closeButton button-close"><span>X</span></a>
+    <%if (settings && settings.theme === 'modern') { %>
+      <nav class="editor-navigation" aria-label="Nightscout tools">
+  <a href="/profile"<%- type === 'profile' ? ' aria-current="page"' : '' %> class="translate">Profile Editor</a>
+  <a href="/food"<%- type === 'food' ? ' aria-current="page"' : '' %> class="translate">Food Editor</a>
+  <a href="/admin"<%- type === 'admin' ? ' aria-current="page"' : '' %> class="translate">Admin tools</a>
+  <a href="/report"<%- type === 'report' ? ' aria-current="page"' : '' %> class="translate">Reports</a>
+</nav>
+    <% } %>
+        <a href="/" class="closeButton button-close" aria-label="Back to Nightscout"><span>X</span></a>
     <% } %>
 
     <%if (type === 'food') { %>
