@@ -124,6 +124,7 @@
   <template id="alternate-dashboard">
 <%- include('partials/' + (modernTheme ? 'dashboard-classic' : 'dashboard-modern')) %>
   </template>
+  <script src="js/theme-early.js?v=<%= locals.cachebuster %>"></script>
 
   <div id="drawer">
     <form id="settings-form" role="form">
