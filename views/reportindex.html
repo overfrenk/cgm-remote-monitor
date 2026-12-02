@@ -28,9 +28,9 @@
   <link rel="preload" href="/css/report.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="/css/dropdown.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="/css/ui-lightness/jquery-ui.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="stylesheet" href="/css/modern.css">
-  <link rel="stylesheet" href="/css/modern-editors.css">
-  <link rel="stylesheet" href="/css/modern-reports.css">
+  <link rel="stylesheet" href="/css/modern.css?v=<%= locals.cachebuster %>">
+  <link rel="stylesheet" href="/css/modern-editors.css?v=<%= locals.cachebuster %>">
+  <link rel="stylesheet" href="/css/modern-reports.css?v=<%= locals.cachebuster %>">
   <%- include('preloadCSS')%>
   
 </head>
@@ -132,7 +132,7 @@
 
   <%- include('partials/authentication-status') %>
 
-  <script src="<%= locals.bundle %>/js/bundle.app.js"></script>
+  <script src="<%= locals.bundle %>/js/bundle.app.js?v=<%= locals.cachebuster %>"></script>
   <script src="/socket.io/socket.io.js"></script>
   <script src="/report/js/flotcandle.js"></script>
   <script src="/report/js/loopalyzer.js"></script>
